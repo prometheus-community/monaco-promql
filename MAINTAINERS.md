@@ -1,4 +1,3 @@
-# Maintainers
+<!-- Generated from https://github.com/prometheus/org-infra/blob/main/team-members.yaml; edit the catalog instead. -->
 
-General maintainers:
-* Célian Garcia (celian.garcia1@gmail.com / @celian-garcia)
+* Célian Garcia <celian.garcia1@gmail.com> @celian-garcia
