@@ -46,6 +46,7 @@ npm run dev
 ## Roadmap
 - [x] More usage documentation.
 - [x] Provide the auto-completion support.
+- [x] Automatically deploy the vanilla example to gh-pages.
 - [ ] Versions mapping with PromQL.
 - [ ] More automation on release version in npmjs
 
