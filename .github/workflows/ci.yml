@@ -36,6 +36,16 @@ jobs:
       - name: Test package exports
         run: npm test
 
+      - name: Verify Grafana Monaco compatibility
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/grafana-compat"
+          npm install --prefix "$RUNNER_TEMP/grafana-compat" --ignore-scripts \
+            monaco-editor@0.34.1 "$RUNNER_TEMP/monaco-promql-0.0.0.tgz"
+          cd "$RUNNER_TEMP/grafana-compat"
+          node --input-type=module -e "import { promLanguageDefinition } from 'monaco-promql'; if (promLanguageDefinition.id !== 'promql') process.exit(1)"
+          node -e "if (require('monaco-promql').promLanguageDefinition.id !== 'promql') process.exit(1)"
+
       - name: Install vanilla example dependencies
         working-directory: examples/vanilla-promql
         run: npm ci --ignore-scripts

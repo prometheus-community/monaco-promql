@@ -21,7 +21,7 @@
 // SOFTWARE.
 
 'use strict';
-import { languages } from "monaco-editor/editor/editor.api.js";
+import { languages } from "monaco-editor";
 import IRichLanguageConfiguration = languages.LanguageConfiguration;
 import ILanguage = languages.IMonarchLanguage;
 import ProviderResult = languages.ProviderResult;

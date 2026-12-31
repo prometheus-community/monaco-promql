@@ -8,13 +8,20 @@
     "watch": "tsdown --watch",
     "test": "node --test"
   },
-  "main": "./dist/index.mjs",
+  "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.mts",
-      "import": "./dist/index.mjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "default": "./dist/index.mjs"
     }
   },
   "files": [
@@ -38,7 +45,7 @@
     "@prometheus-io/codemirror-promql": "^0.317.0"
   },
   "peerDependencies": {
-    "monaco-editor": "^0.58.0"
+    "monaco-editor": ">=0.34.1 <0.59.0"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.61.1",

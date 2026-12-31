@@ -1,4 +1,4 @@
-import * as monaco from 'monaco-editor/editor/editor.api.js';
+import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
 import { promLanguageDefinition } from 'monaco-promql';
 import './style.css';
