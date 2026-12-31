@@ -2,3 +2,6 @@
 /*.iml
 /node_modules/
 /lib/
+node_modules/
+dist/
+.angular/

@@ -27,8 +27,8 @@ Here is a picture that displays what happen when you write a promQL expression:
 
 ## Usage
 
-- [How to use it in an react project.](docs/react_integration.md)
-- [How to use it in an angular project.](docs/angular_integration.md)
+- [Vanilla JavaScript integration guide](docs/vanilla_integration.md)
+- [Runnable Monaco + Vite example](examples/vanilla-promql/README.md)
 
 ## Contributions
 Any contribution or suggestion would be really appreciated. Feel free to use the Issue section or to send a pull request.
@@ -38,19 +38,17 @@ Any contribution or suggestion would be really appreciated. Feel free to use the
 ```shell script
 npm install
 npm run build
-npm link
-cd examples/<example-folder>
+cd examples/vanilla-promql
 npm install
-npm link monaco-promql
-npm start
-# Then modify manually the monaco-promql import :/ "monaco-promql" -> "monaco-promql/lib"
+npm run dev
 ```
 
 ## Roadmap
 - [x] More usage documentation.
 - [x] Provide the auto-completion support.
+- [x] Automatically deploy the vanilla example to gh-pages.
 - [ ] Versions mapping with PromQL.
-- [ ] More automation on release version in npmjs and angular gh-pages update
+- [ ] More automation on release version in npmjs
 
 ## Credits
 This repository is inspired by [monaco-languages](https://github.com/microsoft/monaco-languages) repository.
