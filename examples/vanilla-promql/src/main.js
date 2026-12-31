@@ -23,7 +23,18 @@ monaco.languages.setLanguageConfiguration(languageId, languageConfiguration);
 monaco.languages.registerCompletionItemProvider(languageId, completionItemProvider);
 
 monaco.editor.create(document.querySelector('#editor'), {
-	value: 'sum(rate(http_requests_total{status="500"}[5m]))',
+	value: `100 * (1 - avg by(instance)(irate(node_cpu{mode='idle'}[5m])))
+
+rate(demo_api_request_duration_seconds_count{status="500",job="demo"}[5m]) * 50
+      > on(job, instance, method, path)
+    rate(demo_api_request_duration_seconds_count{status="200",job="demo"}[5m])
+
+histogram_quantile(0.9, rate(demo_api_request_duration_seconds_bucket{job="demo"}[5m])) > 0.05
+      and
+    rate(demo_api_request_duration_seconds_count{job="demo"}[5m]) > 1
+
+rate(api_http_requests_total{status=500}[5m] offset 1h)
+`,
 	language: languageId,
 	theme: 'vs-dark',
 	automaticLayout: true,
