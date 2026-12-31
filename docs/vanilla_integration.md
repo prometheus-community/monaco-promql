@@ -6,9 +6,9 @@ Install Monaco Editor and this library:
 npm install monaco-editor monaco-promql
 ```
 
-The package supports Monaco Editor `0.34.1` through `0.58.x`. In Grafana, use
-the Monaco instance provided by Grafana for language registration and editor
-creation; the package uses that same `monaco-editor` peer dependency.
+The package supports Monaco Editor `0.34.1` through `0.58.x`. If your
+application provides its own Monaco instance, use that same instance for
+language registration and editor creation.
 
 Register the language, load its Monarch tokenizer and completion provider, and
 create the editor:
