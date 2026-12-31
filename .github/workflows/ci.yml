@@ -33,11 +33,22 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Test package exports
+        run: npm test
+
+      - name: Install vanilla example dependencies
+        working-directory: examples/vanilla-promql
+        run: npm ci --ignore-scripts
+
+      - name: Build vanilla example
+        working-directory: examples/vanilla-promql
+        run: npm run build
+
       - name: Upload library artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lib
-          path: lib
+          name: dist
+          path: dist
           if-no-files-found: error
 
   lint:
@@ -90,19 +101,15 @@ jobs:
       - name: Download library artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: lib
-          path: lib
+          name: dist
+          path: dist
 
-      - name: Prepare package metadata
-        run: |
-          cp README.md lib/README.md
-          cp package.json lib/package.json
-          cd lib
-          npm version --no-git-tag-version "${GITHUB_REF_NAME}"
+      - name: Set package version
+        run: npm version --no-git-tag-version "${GITHUB_REF_NAME}"
 
       - name: Publish
         # Prerelease versions (e.g. 1.9.0-rc.0) contain a hyphen and are
         # published under the "next" dist-tag so they never become "latest".
         run: |
           DIST_TAG=$([[ "${GITHUB_REF_NAME}" == *-* ]] && echo next || echo latest)
-          npm publish ./lib --access public --tag "${DIST_TAG}"
+          npm publish --access public --tag "${DIST_TAG}"

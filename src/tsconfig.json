@@ -1,17 +1,11 @@
 {
 	"compilerOptions": {
-		"ignoreDeprecations": "6.0",
-		"module": "esnext",
-		"moduleResolution": "node",
-		"outDir": "../lib",
-		"target": "es5",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"target": "ES2022",
 		"declaration": true,
-		"lib": [
-			"dom",
-			"es5",
-			"es2015.collection",
-			"es2015.iterable",
-			"es2015.promise"
-		]
+		"lib": ["DOM", "ES2022"],
+		"strict": true,
+		"skipLibCheck": true
 	}
 }
